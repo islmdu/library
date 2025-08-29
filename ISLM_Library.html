@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraiya Begum Seminar Library - Department of Information Science and Library Management | University of Dhaka</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .header-top {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .header-top-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .login-link {
+            background: var(--accent-color);
+            color: var(--primary-color) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .login-link:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .site-title {
+            color: var(--primary-color);
+        }
+
+        .site-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .site-title p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .login-btn {
+            background: var(--secondary-color);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect fill="url(%23a)" width="100%" height="100%"/></svg>');
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.03) 2px,
+                rgba(255, 255, 255, 0.03) 4px
+            );
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .library-hours {
+            background: rgba(245, 158, 11, 0.9);
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 500px;
+            font-weight: 600;
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 0;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            transition: left 0.3s ease;
+        }
+
+        .action-card:hover::before {
+            left: 0;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .action-card:hover .action-icon::before {
+            animation: shine 0.7s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { opacity: 0; left: -50%; }
+            50% { opacity: 1; }
+            100% { opacity: 0; left: 50%; }
+        }
+
+        .action-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .action-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* About Sections */
+        .about-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+        }
+
+        .about-section h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            position: relative;
+            text-align: center;
+        }
+
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .about-section p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            padding: 2rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            text-align: center;
+        }
+
+        .service-item:hover {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            transform: translateY(-4px);
+        }
+
+        .service-item i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-item h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-item p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Events Section */
+        .events-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            padding: 2.5rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .event-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .event-card p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Suraiya Begum Section */
+        .tribute-section {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+            border: 2px solid var(--accent-color);
+        }
+
+        .tribute-content {
+            text-align: center;
+        }
+
+        .tribute-content h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .tribute-content .subtitle {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tribute-content p {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .header-top-right {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .main-content {
+                padding: 0 1rem;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section, .events-section, .tribute-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 2rem 1rem 1rem;
+            }
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            padding-right: 60px;
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--secondary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .collection-highlights {
+            background: linear-gradient(135deg, #fef3c7, #fbbf24);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .collection-highlights h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .collection-highlights ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .collection-highlights li {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div>
+                <strong>SURAIYA BEGUM SEMINAR LIBRARY</strong>
+            </div>
+            <div class="header-top-right">
+                <div>
+                    <i class="fas fa-envelope"></i> islm@du.ac.bd || <i class="fas fa-phone"></i> +8802-9661962
+                </div>
+                <a href="#login" class="login-link">Login</a>
+            </div>
+        </div>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="site-title">
+                    <h1>Suraiya Begum Seminar Library</h1>
+                    <p>Department of Information Science and Library Management, University of Dhaka</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home">HOME</a>
+                <a href="#catalog">LIBRARY CATALOG</a>
+                <a href="#new-arrival">NEW ARRIVAL</a>
+                <a href="#membership">MEMBERSHIP</a>
+                <a href="#about">ABOUT US</a>
+                <a href="#events">EVENTS</a>
+                <a href="#suraiya-begum">SURAIYA BEGUM</a>
+                <a href="#contact">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Suraiya Begum Seminar Library</h1>
+            <p>Supporting research, teaching, and learning in Information Science and Library Management</p>
+            <div class="library-hours">
+                <i class="fas fa-clock"></i> We are open 9:00 AM to 8:30 PM from Sunday to Thursday
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="search-section" id="catalog">
+            <h2 style="color: var(--primary-color); margin-bottom: 2rem; font-size: 2rem;">Library Catalog Search</h2>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search books, theses, journals using Koha system...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <p style="margin-top: 1rem; color: var(--text-light);">
+                Search through our comprehensive collection managed by Koha Library Automation System
+            </p>
+            
+            <div class="collection-highlights">
+                <h3>Special Collections Available</h3>
+                <ul>
+                    <li><i class="fas fa-book"></i> 30 sets DDC 22nd & 23rd Edition</li>
+                    <li><i class="fas fa-list"></i> UDC (Standard Edition)</li>
+                    <li><i class="fas fa-tags"></i> Sears List of Subject Heading (18th Edition)</li>
+                    <li><i class="fas fa-graduation-cap"></i> Master Thesis Collection</li>
+                    <li><i class="fas fa-file-alt"></i> Internship Reports</li>
+                    <li><i class="fas fa-journal-whills"></i> Academic Journals</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Online Catalog</h3>
+                <p>Access our Koha-managed collection with advanced search capabilities for textbooks, reference materials, and research resources</p>
+                <a href="http://catalog.library.du.ac.bd:89/cgi-bin/koha/opac-main.pl" target="_blank" class="btn">Browse Catalog</a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Thesis & Research</h3>
+                <p>Explore completed Master's theses, internship reports, and doctoral dissertations from ISLM students</p>
+                <a href="#" class="btn">View Collection</a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>New Arrivals</h3>
+                <p>Stay updated with the latest additions to our library collection including books, journals, and digital resources</p>
+                <a href="#new-arrival" class="btn">See New Items</a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h3>Membership</h3>
+                <p>Get library membership and access to lending services, reference assistance, and digital resources</p>
+                <a href="#membership" class="btn">Join Library</a>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About the Department</h2>
+            <p>The department was established in 1959 as Department of Library Science, offering only a Diploma Course. Later, it also offered a Masters Degree in Library Science. In 1987, the department changed its name to Department of Library and Information Science and started offering a B.A Honours course. Subsequently, the department changed its name to 'Department of Information Science and Library Management'.</p>
+            
+            <div class="two-column">
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.4rem;">Academic Programs</h3>
+                    <p>The Department offers:</p>
+                    <ul style="margin-left: 2rem; color: var(--text-dark);">
+                        <li>Four-year B.A. Honours degree</li>
+                        <li>One-year M.A. degree</li>
+                        <li>Two-year M.A. (Evening) programme</li>
+                        <li>Two-year M.Phil programme</li>
+                        <li>Three-year Ph.D. programme</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0; font-size: 1.4rem;">Publications</h3>
+                    <p>The department publishes a journal called <strong>Bangladesh Journal of Library and Information Science</strong>.</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.4rem;">Research Areas</h3>
+                    <ul style="margin-left: 2rem; color: var(--text-dark); line-height: 1.8;">
+                        <li>Classification and Cataloguing</li>
+                        <li>Library Networking and Resource Sharing</li>
+                        <li>Information Production and Marketing</li>
+                        <li>Comparative and International Librarianship</li>
+                        <li>Documentation and Information Retrieval</li>
+                        <li>Information Systems and Services</li>
+                        <li>Library Resource Management</li>
+                        <li>Information Literacy Skills</li>
+                        <li>Knowledge Management</li>
+                        <li>Bibliometrics</li>
+                        <li>Digital and Electronic Libraries</li>
+                        <li>Information Needs and Seeking Behavior</li>
+                        <li>Library Public Relations</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>About the Seminar Library</h2>
+            <p>The department has a well furnished seminar library with rich collection. The collections include textbooks based on four year B.A. (Hons.), one year M.A. Regular & Evening, M.Phil. and Ph.D. syllabus. Students can use the facilities from 9:00 am to 8:30 pm from Sunday to Thursday.</p>
+            
+            <p>All collections have been managed by the most popular Koha library automation system. Greenstone and DSpace implementation is under process. There are 30 sets of DDC 22nd & 23rd Edition, UDC (Standard Edition), Sears List of Subject Heading (18th Edition). Master Thesis, Internship Reports are available for reference.</p>
+            
+            <p><strong>Ms. Rozy, Senior Library Assistant (Grade-1)</strong> is there to help you always to get your desired materials and services.</p>
+
+            <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0; font-size: 1.6rem;">Library Vision</h3>
+            <p>The Suraiya Begum Seminar library will support the research, teaching, and learning needs of the library and information science discipline community of University of Dhaka by providing wide-ranging scholarly resources, facilities, and services to faculty members, staff, and students in the discovery, use, creation, and management of information.</p>
+
+            <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0; font-size: 1.6rem;">Library Services</h3>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-book"></i>
+                    <h3>Lending Services</h3>
+                    <p>Borrow books and materials for academic research and study purposes</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Reference Services</h3>
+                    <p>Expert assistance for research queries and information needs</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-compass"></i>
+                    <h3>Reader's Guidance</h3>
+                    <p>Personalized guidance for finding relevant academic resources</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Internet Access</h3>
+                    <p>Wi-Fi and broadband internet connection for online research</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>News Clipping</h3>
+                    <p>Current awareness service with relevant news and updates</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-database"></i>
+                    <h3>Database Searching</h3>
+                    <p>Access to academic databases and digital resources</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-print"></i>
+                    <h3>Printing & Reprography</h3>
+                    <p>Printing, photocopying, and document reproduction services</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-bell"></i>
+                    <h3>Current Awareness & SDI</h3>
+                    <p>Selective Dissemination of Information for research updates</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0; font-size: 1.6rem;">Library Hours</h3>
+            <div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 2rem; border-radius: 12px; margin-top: 1rem;">
+                <p><strong>Regular Schedule:</strong> Sunday through Thursday, 9:00 AM to 5:00 PM (for regular students)</p>
+                <p><strong>Evening Schedule:</strong> 5:00 PM to 8:30 PM (for evening students)</p>
+                <p><strong>Semester Break:</strong> 9:00 AM to 5:00 PM</p>
+                <p><strong>Closed:</strong> Public holidays and dates announced by university authorities</p>
+            </div>
+        </section>
+
+        <section class="events-section" id="events">
+            <h2>Library Events & Activities</h2>
+            
+            <div class="events-grid">
+                <div class="event-card">
+                    <h3><i class="fas fa-users"></i> Reading Circle Presentation</h3>
+                    <p>The Seminar development committee organizes reading circle presentations several times each year. Students from different batches participate in presentations based on books available in the seminar library. Each participant receives a book to read and conceptualize for one or two weeks. On presentation day, guests from other departments or organizations come as chief guests, and judges are sometimes selected from the department's alumni. Participants receive prizes and certificates based on their performance. This program helps create good practices and motivates students to engage in activities alongside their academic tasks.</p>
+                </div>
+
+                <div class="event-card">
+                    <h3><i class="fas fa-pen-fancy"></i> Essay Competition</h3>
+                    <p>The seminar library organizes essay competitions based on different aspects of library and information sciences. Several essay competitions are held throughout the year with the help of the seminar library. The National Library Day essay competition is notable, where students from different semesters participate. Organizers set parameters and judge the essays before announcing the winners. Winners obtain prizes and certificates. This program also helps create good practices and motivates students to engage in creative activities alongside their academic tasks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tribute-section" id="suraiya-begum">
+            <div class="tribute-content">
+                <h2>About Suraiya Begum</h2>
+                <p class="subtitle">Former Associate Professor and Chairman, Department of Information Science and Library Management</p>
+                <p>Suraiya Begum was a former associate professor and chairman of the Department of Information Science and Library Management at Dhaka University. She was the wife of late Tawfiq Aziz Khan, executive editor of The Daily Star and a renowned sports writer and commentator.</p>
+                
+                <p>Suraiya Begum was a life member of Bangla Academy, Library Association of Bangladesh, Institute of Library Information and Management, and the Asiatic Society of Bangladesh. She was also a member of the Inner Wheel Club of Dhaka North West, an executive committee member of the Community Development Library, and served as a student adviser at Dhaka University.</p>
+                
+                <p>The seminar library is named in her honor, recognizing her significant contributions to the field of library and information science and her dedication to academic excellence and student development.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About ISLM Department</h3>
+                <p>The Department of Information Science and Library Management at University of Dhaka has been a pioneer in library education since 1959, training information professionals and advancing knowledge in library and information sciences.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#catalog">Library Catalog</a></p>
+                <p><a href="#new-arrival">New Arrivals</a></p>
+                <p><a href="#membership">Membership</a></p>
+                <p><a href="#events">Events</a></p>
+                <p><a href="http://catalog.library.du.ac.bd:89/cgi-bin/koha/opac-main.pl" target="_blank">Koha Catalog</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Suraiya Begum Seminar Library<br>Department of Information Science and Library Management<br>University of Dhaka<br>Dhaka-1000, Bangladesh</p>
+                <p><i class="fas fa-envelope"></i> islm@du.ac.bd</p>
+                <p><i class="fas fa-phone"></i> +8802-9661962</p>
+                <p><i class="fas fa-globe"></i> www.du.ac.bd</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Library Hours</h3>
+                <p><strong>Sunday - Thursday:</strong></p>
+                <p>9:00 AM - 5:00 PM (Regular Students)</p>
+                <p>5:00 PM - 8:30 PM (Evening Students)</p>
+                <p><strong>Semester Break:</strong></p>
+                <p>9:00 AM - 5:00 PM</p>
+                <p><strong>Public Holidays:</strong> Closed</p>
+                <p><strong>Staff Contact:</strong> Ms. Rozy, Senior Library Assistant (Grade-1)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Department of Information Science and Library Management, University of Dhaka. All rights reserved.</p>
+            <p>Copyright &copy; Department of Information Science and Library Management, 2020</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    // Redirect to main catalog with search query
+                    const catalogUrl = `http://catalog.library.du.ac.bd:89/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(query)}`;
+                    window.open(catalogUrl, '_blank');
+                } else {
+                    alert('Please enter a search term');
+                }
+            }
+            
+            searchBtn.addEventListener('click', performSearch);
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add loading animation for external links
+            document.querySelectorAll('a[target="_blank"]').forEach(link => {
+                link.addEventListener('click', function() {
+                    const card = this.closest('.action-card');
+                    if (card) {
+                        const loading = document.createElement('div');
+                        loading.className = 'loading';
+                        loading.innerHTML = '<div class="spinner"></div><p>Loading...</p>';
+                        loading.style.display = 'block';
+                        card.appendChild(loading);
+                        
+                        setTimeout(() => {
+                            if (card.contains(loading)) {
+                                card.removeChild(loading);
+                            }
+                        }, 2000);
+                    }
+                });
+            });
+            
+            // Add hover effects and animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.action-card, .service-item, .event-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
